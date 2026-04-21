@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gate6-code-extractor"
+version = "0.2.0"
+description = "Extract a Flask-RESTful module from a Python monolith by removing all unreachable code"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ["flask", "monolith", "extraction", "cleanup", "refactoring"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+[project.scripts]
+g6-extract = "gate6_code_extractor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["gate6_code_extractor*"]
